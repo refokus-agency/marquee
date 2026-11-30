@@ -54,7 +54,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: refokus-agency/platform/.github/workflows/ci.yml@v1.12.1
+    uses: refokus-agency/platform/.github/workflows/ci.yml@v2.1.0
     with:
       platform-ref: v1.12.1
     secrets: inherit
