@@ -23,15 +23,14 @@
 #   - packages: read  — the reusable workflow writes an ~/.npmrc pointing @refokus-agency
 #                       at https://npm.pkg.github.com, authenticated with GITHUB_TOKEN.
 #
-# Both refs below name the same platform release, and that is deliberate. `ci.yml` checks
-# the platform repo out a SECOND time to run its composite actions, at whatever
-# `platform-ref` says — and that input defaults to `main`. So pinning only the `uses:` line
-# freezes the choreography while the actions it calls keep moving underneath it. Pinning
-# only `platform-ref` does the reverse, and lets a newer `ci.yml` call an older `setup`.
-# Either half-pin lets the two drift apart, so both always name the same release.
+# The `uses:` line pins platform to a release by commit SHA, with the release named in a
+# trailing comment. A SHA cannot be moved the way a tag can. `ci.yml` checks the platform
+# repo out a SECOND time to run its composite actions, and since v2.3.1 it does so at the
+# same commit the `uses:` line resolved to, so this one line pins both halves.
 #
-# The cost is that platform improvements no longer arrive on their own: bumping is now a
-# deliberate edit here. That is the trade we want — CI behaviour should change because
+# The cost is that platform improvements no longer arrive on their own: bumping is a
+# deliberate edit here, which Dependabot proposes (it watches github-actions and keeps the
+# version comment in step). That is the trade we want — CI behaviour should change because
 # someone changed it in this repo, not because something landed on platform's main.
 #
 # `secrets: inherit` is required for the package registry auth above.
@@ -54,7 +53,5 @@ concurrency:
 
 jobs:
   ci:
-    uses: refokus-agency/platform/.github/workflows/ci.yml@v1.12.1
-    with:
-      platform-ref: v1.12.1
+    uses: refokus-agency/platform/.github/workflows/ci.yml@0b5bb60df64e1e5929d8f4c13316f9488f9462f7 # v2.3.1
     secrets: inherit
