@@ -48,18 +48,13 @@ concurrency:
 
 jobs:
   ci:
-    uses: refokus-agency/platform/.github/workflows/ci.yml@v1.12.1
-    with:
-      # Bump this together with the `uses:` ref above.
-      platform-ref: v1.12.1
+    uses: refokus-agency/platform/.github/workflows/ci.yml@0b5bb60df64e1e5929d8f4c13316f9488f9462f7 # v2.3.1
     secrets: inherit
 
   release:
     needs: ci
-    uses: refokus-agency/platform/.github/workflows/release.yml@v1.12.1
+    uses: refokus-agency/platform/.github/workflows/release.yml@0b5bb60df64e1e5929d8f4c13316f9488f9462f7 # v2.3.1
     with:
-      # Bump this together with the `uses:` ref above.
-      platform-ref: v1.12.1
       registry: npm
       provenance: true
     secrets: inherit

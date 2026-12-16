@@ -4,8 +4,9 @@
 # No `pull_request` trigger by design: review runs when a human asks for it. Reviewing every
 # push would bill a model run per commit, and Dependabot traffic here is steady.
 #
-# Both halves pinned — pr-ci.yml explains why in full. `platform-ref` drives a SECOND checkout
-# of platform (here, the guard script behind "Verify review outcome") and defaults to `main`.
+# Pinned to a platform release by commit SHA — pr-ci.yml explains why in full. The reusable's
+# SECOND checkout of platform (here, the guard script behind "Verify review outcome") follows
+# the commit the `uses:` line resolved to.
 #
 # Secrets mapped explicitly rather than inherited: this job only needs the Anthropic
 # credential and never touches the package registry. Both ANTHROPIC_API_KEY and
@@ -36,13 +37,14 @@ permissions:
   pull-requests: write
   issues: write
   id-token: write
+  # deployments: read lets v2's review find the pull request's preview deployment when the
+  # SITE_URL_TEMPLATE variable is set. This repo has no preview, so it is unused today, but
+  # without it such a review stops with a comment asking for it.
+  deployments: read
 
 jobs:
   code-review:
-    uses: refokus-agency/platform/.github/workflows/code-review.yml@v1.12.1
-    with:
-      # Bump this together with the `uses:` ref above.
-      platform-ref: v1.12.1
+    uses: refokus-agency/platform/.github/workflows/code-review.yml@0b5bb60df64e1e5929d8f4c13316f9488f9462f7 # v2.3.1
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
